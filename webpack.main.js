@@ -5,10 +5,13 @@ const CopyPlugin = require('copy-webpack-plugin');
 module.exports = {
   mode: 'development',
   target: 'electron-main',
-  entry: './src/main/main.js',
+  entry: {
+    main: './src/main/main.js',
+    preload: './src/main/preload.js',
+  },
   output: {
     path: path.resolve(__dirname, 'dist/main'),
-    filename: 'main.js',
+    filename: '[name].js',
   },
   module: {
     rules: [
